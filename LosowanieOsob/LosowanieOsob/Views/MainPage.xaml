@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LosowanieOsob.Views.MainPage"
+             Title="System losowania"
+             StyleClass="pageRoot">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <StyleSheet Source="/Resources/Styles/app.css" />
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="#0f172a" />
+                <Setter Property="PlaceholderColor" Value="#64748b" />
+                <Setter Property="BackgroundColor" Value="#ffffff" />
+            </Style>
+            <Style TargetType="Picker">
+                <Setter Property="TextColor" Value="#0f172a" />
+                <Setter Property="TitleColor" Value="#334155" />
+                <Setter Property="BackgroundColor" Value="#ffffff" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Label Text="System losowania osoby do odpowiedzi"
+                   StyleClass="pageTitle"
+                   StyleId="MainTitleLabel" />
+
+            <Border StrokeThickness="0" StyleClass="card">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Klasa" StyleClass="sectionTitle" />
+                    <Picker x:Name="ClassPicker" Title="Wybierz klase" />
+                    <HorizontalStackLayout Spacing="8">
+                        <Button Text="Wczytaj klase"
+                                Clicked="OnLoadClassClicked"
+                                StyleClass="primaryButton" />
+                        <Button Text="Zapisz klase"
+                                Clicked="OnSaveClassClicked"
+                                StyleClass="primaryButton"
+                                StyleId="SaveButton" />
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="8">
+                        <Entry x:Name="NewClassEntry" Placeholder="Nowa klasa, np. 2B" HorizontalOptions="FillAndExpand" />
+                        <Button Text="Utworz"
+                                Clicked="OnCreateOrSwitchClassClicked" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeThickness="0" StyleClass="card">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Losowanie" StyleClass="sectionTitle" />
+                    <HorizontalStackLayout Spacing="8">
+                        <Button x:Name="DrawStudentButton"
+                                Text="Losuj osobe"
+                                StyleClass="primaryButton"
+                                StyleId="DrawButton" />
+                    </HorizontalStackLayout>
+                    <Label x:Name="ResultLabel"
+                           Text="Wynik losowania pojawi sie tutaj."
+                           StyleClass="resultLabel"
+                           StyleId="ResultLabel" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeThickness="0" StyleClass="card">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Dodaj ucznia" StyleClass="sectionTitle" />
+                    <HorizontalStackLayout Spacing="8">
+                        <Entry x:Name="StudentNumberEntry" Placeholder="Nr" WidthRequest="80" Keyboard="Numeric" />
+                        <Entry x:Name="StudentNameEntry" Placeholder="Imie i nazwisko" HorizontalOptions="FillAndExpand" />
+                        <Button Text="Dodaj" Clicked="OnAddStudentClicked" StyleClass="primaryButton" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeThickness="0" StyleClass="card">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Lista uczniow" StyleClass="sectionTitle" />
+                    <CollectionView x:Name="StudentsCollection"
+                                    ItemsSource="{Binding CurrentClassroom.Students}"
+                                    HeightRequest="300">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="90,*,Auto" Padding="4" ColumnSpacing="8">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding Number}"
+                                           FontAttributes="Bold"
+                                           TextColor="#0b1f44"
+                                           VerticalTextAlignment="Center" />
+                                    <Entry Grid.Column="1" Text="{Binding FullName}" />
+                                    <Button Grid.Column="2"
+                                            Text="Usun"
+                                            Clicked="OnDeleteStudentClicked"
+                                            CommandParameter="{Binding .}" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,78 @@
+/* Calosciowy styl aplikacji */
+.pageRoot {
+    background-color: #eef2ff;
+}
+
+Label {
+    color: #0f172a;
+}
+
+Entry {
+    color: #0f172a;
+    background-color: #ffffff;
+}
+
+Picker {
+    color: #0f172a;
+    background-color: #ffffff;
+}
+
+Button {
+    color: #0f172a;
+    background-color: #dbeafe;
+    border-radius: 8;
+}
+
+/* Modyfikacja paska tytulowego */
+Shell {
+    -maui-shell-background: #1e293b;
+    -maui-shell-title-color: #f8fafc;
+    -maui-shell-foreground: #f8fafc;
+}
+
+.pageTitle {
+    font-size: 24;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+.sectionTitle {
+    font-size: 18;
+    font-weight: bold;
+    color: #1e293b;
+}
+
+.card {
+    background-color: #ffffff;
+    stroke-shape: roundrectangle 10;
+    stroke: #cbd5e1;
+    padding: 12;
+}
+
+.primaryButton {
+    background-color: #2563eb;
+    color: #ffffff;
+    border-radius: 8;
+}
+
+.resultLabel {
+    font-size: 17;
+    color: #1e293b;
+}
+
+/* Selektory po ID */
+#MainTitleLabel {
+    text-decoration: underline;
+}
+
+#DrawButton {
+    background-color: #7c3aed;
+}
+
+#SaveButton {
+    background-color: #059669;
+}
+
+#ResultLabel {
+    font-style: italic;
+}
